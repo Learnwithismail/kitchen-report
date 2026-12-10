@@ -1,0 +1,760 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Kitchen Report</title><meta name="claude:search" content="A long-form advertorial landing page styled as a consumer kitchen report that ranks cutting board materials. Readers scroll through a story, five ranked sections with image sliders and scores, a counterfeit warning, an offer box with a call-to-action button, an FAQ and reviews. Editorial magazine look with serif headlines and grey image placeholders."><style>body{margin:0}</style></head><body>
+<!-- =====================================================================
+  THE KITCHEN REPORT — Funnelish custom-HTML page
+  Paste this whole file into ONE Funnelish "Custom HTML / Code" element
+  (full width, no padding).
+
+  ► SETTINGS: scroll to the bottom <script> and edit TKR_CONFIG:
+      nextStepUrl : the next step's URL (checkout / upsell page).
+      images      : paste an image URL next to each TKR code.
+  ===================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:wght@400;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+.tkr,.tkr *{box-sizing:border-box;margin:0;padding:0}
+.tkr{--g:#166534;--g2:#15803d;--r:#b91c1c;--o:#c2410c;--am:#b45309;--ink:#1c1917;--txt:#29251f;--mut:#57534e;--mut2:#78716c;--line:#e7e5e4;--cream:#f9f8f4;--ph:#ece7e1;--ph2:#d8d4cb;--dark:#1c1a18;
+  font-family:'Lora',Georgia,serif;color:var(--txt);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.5;padding-bottom:76px}
+.tkr a{color:inherit;text-decoration:none}
+.tkr b,.tkr strong{font-weight:700}
+.tkr .sans{font-family:'Inter',Arial,sans-serif}
+.tkr .pf{font-family:'Playfair Display',Georgia,serif}
+
+/* progress + top strip */
+.tkr-progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--g2);z-index:9999;transition:width .1s linear}
+.tkr-strip{background:#efece6;border-bottom:1px solid #e3e0d9;text-align:center;font:500 11.5px/1.4 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6b6560;padding:7px 12px}
+
+/* header */
+.tkr-head{border-bottom:1px solid var(--line)}
+.tkr-head-in{max-width:1100px;margin:0 auto;padding:18px 20px 16px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.tkr-logo{font:800 27px/1 'Playfair Display',serif;color:var(--ink);letter-spacing:-.01em;display:block}
+.tkr-tag{font:500 10.5px/1 'Inter',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#6b6560;margin-top:6px}
+.tkr-nav{display:flex;gap:20px;font:500 13.5px/1 'Inter',sans-serif;color:#2b2724}
+.tkr-nav a:hover{color:var(--g2)}
+
+/* article column */
+.tkr-wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.tkr-pill{display:inline-block;margin-top:38px;font:700 11.5px/1 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--g);background:#effcf3;border:1px solid #bbf7d0;border-radius:999px;padding:6px 12px}
+.tkr h1{font:800 44px/1.16 'Playfair Display',serif;color:var(--ink);letter-spacing:-.024em;margin:22px 0 16px}
+.tkr p.tkr-dek{font-size:20.5px;line-height:1.42;color:var(--mut);margin-bottom:20px}
+.tkr-by{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:22px}
+.tkr-by-l{display:flex;align-items:center;gap:12px}
+.tkr-av{flex:none;width:44px;height:44px;border-radius:50%;background:#1e3a2e;color:#fff;display:flex;align-items:center;justify-content:center;font:700 15px/1 'Inter',sans-serif}
+.tkr-by-n{font:700 14px/1.3 'Inter',sans-serif;color:var(--ink)}
+.tkr-by-r{font:400 12.5px/1.35 'Inter',sans-serif;color:var(--mut2)}
+.tkr-by-d{font:400 12.5px/1.45 'Inter',sans-serif;color:var(--mut2);text-align:right}
+.tkr-by-d b{color:#57534e}
+
+.tkr p{font-size:17.5px;line-height:1.77;margin:0 0 20px}
+.tkr p.q{font-style:italic}
+.tkr h2.sec{font:800 31px/1.22 'Playfair Display',serif;color:var(--ink);letter-spacing:-.01em;margin:46px 0 16px}
+.tkr h3{font:700 18px/1.35 'Inter',sans-serif;color:var(--ink);margin:24px 0 12px}
+
+/* media placeholders */
+.tkr-media{position:relative;background:var(--ph);display:flex;align-items:center;justify-content:center;overflow:hidden;font:600 12.5px/1.3 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6b6560;text-align:center;padding:10px}
+.tkr-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tkr-fig{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:8px 0 26px}
+.tkr-fig.plain{border:0}
+.tkr-fig .tkr-media{height:478px}
+.tkr-fig figcaption{background:var(--cream);border-top:1px solid var(--line);font:400 12.5px/1.55 'Inter',sans-serif;color:#57534e;padding:9px 16px}
+
+/* hero */
+.tkr-hero{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:22px}
+.tkr-hero .tkr-media{height:360px}
+.tkr-scope{background:var(--dark);display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:30px 20px 30px;text-align:center}
+.tkr-scope h4{font:700 13.5px/1.3 'Inter',sans-serif;margin-bottom:14px}
+.tkr-scope .bad h4{color:#fca5a5}.tkr-scope .good h4{color:#86efac}
+.tkr-circ{width:200px;height:200px;border-radius:50%;margin:0 auto 18px;border:4px solid;overflow:hidden;position:relative}
+.tkr-circ img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tkr-scope .bad .tkr-circ{border-color:#ef4444;background:#1e293b}
+.tkr-scope .good .tkr-circ{border-color:#22c55e;background:#27272a}
+.tkr-scope span{display:block;font:500 13px/1.4 'Inter',sans-serif;color:#f5f5f4}
+.tkr-hero figcaption{background:var(--cream);font:400 13.5px/1.6 'Inter',sans-serif;color:#44403c;padding:12px 16px}
+.tkr-hero figcaption b{color:var(--ink)}
+
+/* publications */
+.tkr-pubs{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:18px 16px 14px;text-align:center;margin-bottom:30px}
+.tkr-pubs h5{font:700 11.5px/1.3 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#78716c;margin-bottom:12px}
+.tkr-pubs-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tkr-pubs-row div{background:#ebe6df;border-radius:6px;padding:12px 6px;font:600 12px/1 'Inter',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#6b6560;display:flex;align-items:center;justify-content:center;min-height:38px}
+.tkr-pubs-row img{max-height:26px;max-width:100%}
+.tkr-pubs small{display:block;margin-top:10px;font:italic 400 11.5px/1.4 'Inter',sans-serif;color:#8a847e}
+
+/* discoveries */
+.tkr-disc{border-top:2px solid var(--g);border-bottom:1px solid var(--line);padding:18px 0 14px;margin:6px 0 30px}
+.tkr-disc h5{font:800 12.5px/1.3 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--g);margin-bottom:10px}
+.tkr-disc li{list-style:none;position:relative;padding-left:24px;font:400 14.5px/1.65 'Inter',sans-serif;color:#29251f;margin-bottom:8px}
+.tkr-disc li:before{content:"\2713";position:absolute;left:2px;top:0;color:var(--g);font-weight:700}
+
+/* ranking */
+.tkr-rank{padding-top:8px}
+.tkr-rank h2{font:800 38px/1.18 'Playfair Display',serif;color:var(--ink);letter-spacing:-.015em;margin:44px 0 12px}
+.tkr-num{font-weight:800}
+.tkr-num i{font-style:normal;font-weight:400;opacity:.55}
+.c-r{color:var(--r)}.c-o{color:var(--o)}.c-g{color:var(--g)}
+.tkr-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.tkr-badge{display:inline-block;font:800 11px/1 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:5px 8px;border:1px solid}
+.b-r{color:var(--r);background:#fef2f2;border-color:#fecaca}
+.b-a{color:var(--am);background:#fefce8;border-color:#fde68a}
+.b-g{color:#fff;background:var(--g);border-color:var(--g)}
+.tkr-price{font:700 13px/1 'Inter',sans-serif;color:#44403c}
+.tkr-price.g{color:var(--g)}
+.tkr-verdict{font:600 14px/1.4 'Inter',sans-serif;color:#57534e;margin-bottom:6px}
+
+.tkr-myths{border-bottom:1px solid var(--line);margin:4px 0 20px}
+.tkr-myth{border-top:1px solid var(--line);padding:11px 0 12px}
+.tkr-myth .l{font:800 10.5px/1.3 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#78716c}
+.tkr-myth .qt{font:italic 400 15.5px/1.5 'Lora',serif;color:#2b2724;margin:2px 0 6px}
+.tkr-myth .t{font:800 10.5px/1.3 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--g)}
+.tkr-myth .a{font:400 14px/1.6 'Inter',sans-serif;color:#29251f;margin-top:2px}
+
+/* carousel */
+.tkr-car{margin:0 0 24px}
+.tkr-car-main{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--ph2)}
+.tkr-car-main .tkr-media{height:270px;background:var(--ph2)}
+.tkr-car-main .tkr-media.svg{background:var(--dark);color:#fff;text-transform:none;letter-spacing:0;font:700 15px/1.4 'Inter',sans-serif}
+.tkr-car-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--dark);color:#fff;font:500 13.5px/1.35 'Inter',sans-serif;padding:10px 16px}
+.tkr-dots{display:flex;gap:5px;flex:none}
+.tkr-dots button{width:8px;height:8px;border-radius:50%;border:1.5px solid #fff;background:transparent;cursor:pointer;padding:0}
+.tkr-dots button.on{background:#fff}
+.tkr-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.tkr-thumb{height:70px;border-radius:8px;overflow:hidden;cursor:pointer;border:0;position:relative;display:flex;align-items:center;padding:10px 12px;text-align:left;background:var(--ph);font:600 11.5px/1.3 'Inter',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#6b6560;justify-content:center}
+.tkr-thumb.svg{background:var(--dark);color:#fff;text-transform:none;letter-spacing:0;font:700 12px/1.35 'Inter',sans-serif;justify-content:flex-start}
+.tkr-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tkr-thumb:hover{opacity:.9}
+
+/* good to know + scores */
+.tkr-gtk{background:var(--cream);border-left:3px solid #d97706;padding:14px 18px 15px;margin:6px 0 16px}
+.tkr-gtk .l{font:800 10.5px/1.3 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--am);margin-bottom:4px}
+.tkr-gtk p,.tkr .tkr-gtk p{font:400 14px/1.65 'Inter',sans-serif;color:#29251f;margin:0}
+.tkr-scores{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0 12px;margin-bottom:22px}
+.tkr-scores div{font:400 10.5px/1.3 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#78716c}
+.tkr-scores b{display:block;font:800 15px/1.3 'Inter',sans-serif;letter-spacing:0;text-transform:none}
+.s-g{color:var(--g)}.s-o{color:var(--o)}.s-r{color:var(--r)}
+.tkr-sep{border:0;border-top:1px solid var(--line);margin:26px 0 0}
+
+/* what was left */
+.tkr-left{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:20px 0 6px;margin:44px 0 38px}
+.tkr-left h2{font:800 26px/1.25 'Playfair Display',serif;color:var(--ink);margin-bottom:14px}
+.tkr-left p{font-size:16.5px;line-height:1.7}
+
+.tkr-one{border-top:3px solid var(--g)}
+.tkr-one h2{margin-top:30px}
+
+/* expert quote */
+.tkr-quote{border-left:3px solid var(--g);padding:4px 0 4px 18px;margin:6px 0 16px}
+.tkr-quote q{display:block;font:italic 400 17.5px/1.6 'Lora',serif;color:#8a847e;quotes:none}
+.tkr-quote cite{display:block;font:700 13px/1.4 'Inter',sans-serif;color:#57534e;font-style:normal;margin-top:8px}
+
+/* pros cons */
+.tkr-pc{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:26px}
+.tkr-pc h6{font:800 11.5px/1.5 'Inter',sans-serif;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.tkr-pc li{list-style:none;font:400 14px/1.65 'Inter',sans-serif;color:#29251f}
+
+/* warning */
+.tkr-warn{border-top:3px solid var(--o);padding-top:22px;margin-top:10px}
+.tkr-warn-l{font:800 12.5px/1.35 'Inter',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--o);margin-bottom:8px}
+.tkr-warn h3{font:700 19px/1.35 'Inter',sans-serif;margin:0 0 12px}
+.tkr-warn p{font-size:16.5px;line-height:1.7}
+.tkr-ko{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.tkr-ko>div{border-top:2px solid #fde68a;padding-top:12px}
+.tkr-ko .tkr-badge{background:#fef2f2;color:var(--r);border:0;letter-spacing:0;font-size:11px;padding:4px 6px}
+.tkr-ko h4{font:700 15px/1.35 'Inter',sans-serif;color:var(--ink);margin:8px 0 6px}
+.tkr-ko p,.tkr .tkr-ko p{font:400 14px/1.62 'Inter',sans-serif;color:#57534e;margin:0}
+.tkr-verify{padding:18px 0 10px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.tkr-verify h4{font:700 15px/1.4 'Inter',sans-serif;color:var(--ink);margin-bottom:10px}
+.tkr-verify p,.tkr .tkr-verify p{font:400 14.5px/1.6 'Inter',sans-serif;color:#29251f;margin:0 0 10px}
+
+/* offer */
+.tkr-offer{border:2px solid var(--g);border-radius:14px;background:#f2fbf6;padding:28px 28px 20px;margin:8px 0 22px;box-shadow:0 12px 34px rgba(22,101,52,.10)}
+.tkr-offer .tkr-badge{font-size:11px;padding:6px 10px}
+.tkr-offer .tkr-media{height:440px;border-radius:10px;margin:14px 0 18px}
+.tkr-offer h2{font:800 31px/1.22 'Playfair Display',serif;color:var(--ink);letter-spacing:-.01em;margin-bottom:12px}
+.tkr-offer p.lead{font:400 14.5px/1.6 'Inter',sans-serif;color:#57534e;margin:0 0 14px}
+.tkr-items{background:#fff;border:1px solid #c9eed6;border-radius:8px;padding:2px 16px}
+.tkr-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #ddd;font:700 13.5px/1.4 'Inter',sans-serif;color:var(--ink)}
+.tkr-item:last-child{border-bottom:0}
+.tkr-item s{color:#78716c;font-weight:700;flex:none}
+.tkr-free{display:inline-block;font:800 10px/1 'Inter',sans-serif;letter-spacing:.05em;color:var(--g);background:#dcfce7;border-radius:3px;padding:4px 6px;margin-left:6px;vertical-align:middle}
+.tkr-total{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:14px 0}
+.tkr-total span{font:500 13.5px/1.3 'Inter',sans-serif;color:#57534e}
+.tkr-total s{color:var(--r);font-weight:700}
+.tkr-total strong{font:800 22px/1.2 'Inter',sans-serif;color:var(--g)}
+.tkr-btn{display:block;text-align:center;background:var(--g2);color:#fff !important;font:800 17px/1.3 'Inter',sans-serif;border-radius:9px;padding:18px 16px;box-shadow:0 6px 16px rgba(21,128,61,.28);transition:background .15s,transform .15s;cursor:pointer}
+.tkr-btn:hover{background:#166534;transform:translateY(-1px)}
+.tkr-offer small{display:block;text-align:center;font:600 12px/1.5 'Inter',sans-serif;color:#57534e;margin-top:12px}
+
+/* guarantee */
+.tkr-guar{display:flex;gap:16px;align-items:flex-start;border-top:1px solid var(--line);padding:18px 0 18px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.tkr-seal{flex:none;width:58px;height:58px;border-radius:50%;background:var(--ink);border:3px solid #d97706;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.tkr-seal b{font:800 19px/1 'Inter',sans-serif;color:#facc15}
+.tkr-seal span{font:800 7.5px/1.2 'Inter',sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.tkr-guar h4{font:700 14.5px/1.4 'Inter',sans-serif;color:var(--ink);margin-bottom:2px}
+.tkr-guar p,.tkr .tkr-guar p{font:400 13.5px/1.65 'Inter',sans-serif;color:#57534e;margin:0}
+.tkr-guar p b{color:#29251f}
+
+/* faq */
+.tkr-faq{border-bottom:1px solid var(--line);margin-bottom:12px}
+.tkr-faq-i{border-top:1px solid var(--line)}
+.tkr-faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;background:none;border:0;cursor:pointer;text-align:left;font:700 15px/1.4 'Inter',sans-serif;color:var(--ink);padding:14px 4px}
+.tkr-faq-q i{font-style:normal;color:var(--g);font-weight:700;font-size:15px;flex:none}
+.tkr-faq-a{display:none;border-top:1px solid var(--line);padding:10px 4px 16px}
+.tkr-faq-a p,.tkr .tkr-faq-a p{font:400 14px/1.7 'Inter',sans-serif;color:#57534e;margin:0}
+.tkr-faq-i.open .tkr-faq-a{display:block}
+
+/* author */
+.tkr-auth{display:flex;gap:16px;padding:20px 0 22px;border-top:1px solid var(--line);border-bottom:2px solid var(--line)}
+.tkr-auth .tkr-av{width:52px;height:52px;font-size:17px}
+.tkr-auth h4{font:700 14.5px/1.4 'Inter',sans-serif;color:var(--ink);margin-bottom:2px}
+.tkr-auth p,.tkr .tkr-auth p{font:400 13.5px/1.65 'Inter',sans-serif;color:#57534e;margin:0}
+
+/* reviews */
+.tkr-rev-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:28px}
+.tkr-rev-h h2{font:700 26px/1.25 'Playfair Display',serif;color:var(--ink)}
+.tkr-rev-h span{font:600 12.5px/1.3 'Inter',sans-serif;color:#78716c}
+.tkr-rev-note{font:italic 400 11.5px/1.5 'Inter',sans-serif;color:#8a847e;margin:4px 0 8px}
+.tkr-rev{padding:14px 0 16px;border-bottom:1px solid var(--line)}
+.tkr-rev:last-child{border-bottom:0}
+.tkr-rev-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.tkr-rev-who{display:flex;align-items:center;gap:10px}
+.tkr-rev-av{width:32px;height:32px;border-radius:50%;background:#f0ebe4;font:700 11.5px/32px 'Inter',sans-serif;text-align:center;color:#2b2724}
+.tkr-rev-n{font:700 14.5px/1.3 'Inter',sans-serif;color:var(--ink)}
+.tkr-vb{font:600 10.5px/1 'Inter',sans-serif;color:var(--g2);background:#f0fdf4;border-radius:4px;padding:4px 7px}
+.tkr-stars{color:#f59e0b;font-size:14px;letter-spacing:1px}
+.tkr-rev p,.tkr .tkr-rev p{font:400 14px/1.6 'Inter',sans-serif;color:#57534e;margin:0}
+
+/* footer + sticky */
+.tkr-foot{background:var(--dark);color:#a8a29e;padding:30px 0 34px;margin-top:40px}
+.tkr-foot-in{max-width:860px;margin:0 auto;padding:0 20px}
+.tkr-foot .tkr-logo{color:#fff;font-size:22px;margin-bottom:10px}
+.tkr-foot p,.tkr .tkr-foot p{font:400 12.5px/1.8 'Inter',sans-serif;color:#a8a29e;margin:0 0 14px}
+.tkr-foot p b{color:#d6d3d1}
+.tkr-foot nav{display:flex;flex-wrap:wrap;gap:8px 20px;border-top:1px solid #34302c;padding-top:14px;font:400 12.5px/1.4 'Inter',sans-serif;color:#e7e5e4}
+.tkr-foot nav a:hover{color:#fff}
+.tkr-sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.10);z-index:9998;transform:translateY(110%);transition:transform .25s ease}
+.tkr-sticky.show{transform:none}
+.tkr-sticky-in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.tkr-sticky h6{font:700 14.5px/1.3 'Inter',sans-serif;color:var(--ink)}
+.tkr-sticky span{display:block;font:600 12px/1.3 'Inter',sans-serif;color:var(--g2)}
+.tkr-sticky .tkr-btn{font-size:14.5px;padding:12px 20px;flex:none;box-shadow:none}
+
+/* mobile */
+@media (max-width:760px){
+  .tkr-nav{display:none}
+  .tkr-strip{font-size:9px;letter-spacing:.06em;padding:6px 8px}
+  .tkr-tag{font-size:9px;letter-spacing:.08em}
+  .tkr h1{letter-spacing:-.015em}
+  .tkr h1{font-size:32px}
+  .tkr p.tkr-dek{font-size:17.5px;line-height:1.5}
+  .tkr p{font-size:17px}
+  .tkr h2.sec{font-size:26px}
+  .tkr-rank h2{font-size:29px}
+  .tkr-by{flex-direction:column;align-items:flex-start}
+  .tkr-by-d{text-align:left;padding-left:56px}
+  .tkr-hero .tkr-media,.tkr-fig .tkr-media{height:250px}
+  .tkr-car-main .tkr-media{height:210px}
+  .tkr-offer .tkr-media{height:240px}
+  .tkr-scope{grid-template-columns:1fr 1fr;gap:10px;padding:20px 10px}
+  .tkr-circ{width:116px;height:116px}
+  .tkr-scope h4{font-size:11px}.tkr-scope span{font-size:11.5px}
+  .tkr-pubs-row{grid-template-columns:1fr 1fr}
+  .tkr-scores{grid-template-columns:1fr 1fr;row-gap:12px}
+  .tkr-pc,.tkr-ko{grid-template-columns:1fr}
+  .tkr-thumb{height:62px;font-size:10px;padding:8px}
+  .tkr-thumb.svg{font-size:10.5px}
+  .tkr-offer{padding:18px 14px 16px}
+  .tkr-offer h2{font-size:25px}
+  .tkr-total strong{font-size:19px}
+  .tkr-btn{font-size:15.5px}
+  .tkr-sticky h6{font-size:13px}.tkr-sticky span{font-size:11px}
+  .tkr-sticky .tkr-btn{font-size:13px;padding:11px 14px}
+}
+</style>
+
+<div class="tkr" id="tkr">
+<div class="tkr-progress" id="tkrProgress"></div>
+<div class="tkr-strip">Special Consumer Investigation • Independent Kitchen Material Testing • Updated December 2026</div>
+
+<header class="tkr-head">
+  <div class="tkr-head-in">
+    <div>
+      <a class="tkr-logo" href="#tkr">The Kitchen Report</a>
+      <div class="tkr-tag">Consumer Safety • Culinary Gear • Lab-Tested Reviews</div>
+    </div>
+    <nav class="tkr-nav">
+      <a href="#tkr-ranking">The 5-Material Ranking</a>
+      <a href="#tkr-counterfeit">Counterfeit Warning</a>
+      <a href="#tkr-discount">Reader Discount</a>
+      <a href="#tkr-faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="tkr-wrap">
+  <span class="tkr-pill">Kitchen Health &amp; Safety Report</span>
+  <h1>My Brother-in-Law Ruined My Dinner Party With One Question About My Cutting Board — Then We Put Every Board Under a Microscope</h1>
+  <p class="tkr-dek">Mark has been a health inspector for eleven years. I thought he was being dramatic. Then I borrowed a 200x lab microscope, looked at the boards in my own kitchen, and nearly threw them all in the trash that same night.</p>
+
+  <div class="tkr-by">
+    <div class="tkr-by-l">
+      <div class="tkr-av">CB</div>
+      <div>
+        <div class="tkr-by-n">By Claire Bennett</div>
+        <div class="tkr-by-r">Senior Kitchen &amp; Home Safety Editor • Former Culinary Test Lead</div>
+      </div>
+    </div>
+    <div class="tkr-by-d"><b>Updated:</b> Dec 7, 2026<br>9 min read • Verified Lab &amp; Home Testing</div>
+  </div>
+
+  <figure class="tkr-hero">
+    <div class="tkr-media" data-img="TKR-01">TKR-01 · Dinner party board</div>
+    <div class="tkr-scope">
+      <div class="bad"><h4>200x: STANDARD PLASTIC / WOOD</h4><div class="tkr-circ" data-img="SCOPE-BAD"></div><span>Deep knife trenches trap residue &amp; shed microplastics</span></div>
+      <div class="good"><h4>200x: TOPPERBOARD DIMAPROTECT™</h4><div class="tkr-circ" data-img="SCOPE-GOOD"></div><span>Zero porous grooves • 100% non-shedding Grade-1 titanium</span></div>
+    </div>
+    <figcaption><b>What I saw on my laptop that night:</b> After 300 chops, plastic and bamboo boards looked like plowed fields under the scope — deep, fuzzy canyons holding onto things I don't even want to name. The titanium board with a DimaProtect™ micro-weave? Not a single groove. Not one.</figcaption>
+  </figure>
+
+  <div class="tkr-pubs">
+    <h5>Testing Methodology &amp; Findings Referenced Across</h5>
+    <div class="tkr-pubs-row">
+      <div data-img="LOGO-1">Publication logo</div>
+      <div data-img="LOGO-2">Publication logo</div>
+      <div data-img="LOGO-3">Publication logo</div>
+      <div data-img="LOGO-4">Publication logo</div>
+    </div>
+    <small>Only logos of publications that actually covered TopperBoard, with permission.</small>
+  </div>
+
+  <p>It was the last Sunday of September. My kitchen smelled like rosemary and garlic. I was slicing heirloom tomatoes on my favorite thick white plastic board — the heavy restaurant-supply kind I'd trusted for years — when my brother-in-law Mark leaned over the island and squinted under my pendant lights.</p>
+  <p>Mark has been a municipal health inspector for eleven years. He's seen things in commercial kitchens that would make most people lose their appetite for a week. But he's also family, so I was expecting a comment about my knife skills or the fact that I'd forgotten to put out the good olive oil.</p>
+  <p>Instead, he asked a question that completely ruined my appetite:</p>
+  <p class="q">"Claire, when was the last time you looked at those knife grooves under magnification? Because every one of those gray lines is a tiny trench holding onto last Tuesday's chicken juice."</p>
+  <p>I laughed. I actually laughed at him. I run that board through the sanitize cycle after every raw meat prep. I scrub it with hot soapy water until my wrists ache. It looked clean. It <i>was</i> clean.</p>
+  <p>But the comment stuck to me like a splinter.</p>
+  <p>The following Tuesday, I borrowed a 200x digital bench microscope from a local food-testing lab. I lined up every board in my kitchen: the white plastic workhorse, a bamboo board a friend had given me for Christmas, a heavy maple block I inherited from my grandmother, and a tempered glass board that had been collecting dust on a shelf for years.</p>
+
+  <figure class="tkr-fig">
+    <div class="tkr-media" data-img="TKR-02">TKR-02 · Microscope on board</div>
+    <figcaption>Illustration.</figcaption>
+  </figure>
+
+  <p>What I saw on my laptop screen made my stomach turn. Every porous board was crisscrossed with jagged, fuzzy canyons. Inside those canyons were trapped fibers, darkened organic buildup, and shredded curls of plastic — tiny ribbons just waiting to flake off into whatever I was about to feed my family.</p>
+  <p>I called Mark that night and told him he was right. He said, simply, "I know." Then he agreed to help me test fourteen boards across every major material on the market — and that's when things got genuinely upsetting.</p>
+
+  <div class="tkr-disc">
+    <h5>What Mark and I Discovered Over the Next Six Weeks</h5>
+    <ul>
+      <li><b>We tested 14 boards across every material we could find — $852 in total.</b> Plastic, bamboo, hardwood, glass, and one material I'd never even heard of before that fall.</li>
+      <li><b>Every board we'd owned forced a painful trade-off.</b> The plastic shed invisible particles into our food. The bamboo hid industrial glue in its seams. The glass destroyed my favorite knife's edge. And the beautiful hardwood block demanded so much oiling and attention that I'd quietly stopped using it.</li>
+      <li><b>One board made us both go silent.</b> No pores. No glue. No microplastics. No oiling. It was the only material that passed every single test — and the only one I still use in my own kitchen today.</li>
+    </ul>
+  </div>
+
+  <h2 class="sec">How a Food Researcher and a Health Inspector Spent Six Weeks Testing Cutting Boards</h2>
+  <p>Mark had one condition: we couldn't just read marketing claims on packaging. We had to recreate the actual conditions of a real kitchen — raw chicken, wet vegetables, sharp knives, and human beings who don't always have time to follow instructions perfectly.</p>
+  <p>So we designed four tests. We ran each of the fourteen boards through all of them.</p>
+
+  <figure class="tkr-fig plain"><div class="tkr-media" data-img="TKR-03" style="border-radius:10px">TKR-03 · Test setup</div></figure>
+
+  <p><b>The 300-Chop &amp; Microscope Inspection:</b> I used my own 8-inch forged German chef's knife — the one I've sharpened and cared for like a pet for six years — and performed 300 uniform chops on each board. Then we looked at the cutting zone under the scope. Mark called this "the confessional," because every board eventually admitted what it was hiding.</p>
+  <p><b>The Hydrogen Peroxide Fizz Test:</b> This is a trick Mark learned in commercial kitchen inspections. After prepping raw chicken, we washed each board the way a normal person would — dish soap, hot water, or a dishwasher cycle where permitted — then applied 3% hydrogen peroxide to the surface. If it foamed, the board was still holding organic protein residue below the surface. The foam doesn't lie.</p>
+  <p><b>The Knife Edge Retention Test:</b> Before and after 300 cuts, I measured how much force it took to slice through paper. A good board should leave your blade sharp. A bad board silently steals the edge from your favorite knife — and you don't even notice until you're crushing tomatoes instead of slicing them.</p>
+  <p><b>The Garlic &amp; Onion Odor Test:</b> We rubbed raw garlic and diced yellow onion into every surface, washed them normally, and then waited 24 hours. If a board still smelled like last night's dinner, it failed. Simple as that.</p>
+
+  <h2 class="sec" id="tkr-ranking">The Ranking: Every Material Mark and I Tested, From Heartbreaking to Life-Changing</h2>
+  <p>Here's what I learned the hard way: your cutting board is one of the most intimate tools in your kitchen. It touches your food almost every single day. It sees raw chicken at lunch and salad at dinner. It doesn't get to be just a slab of something — it has to be clean, kind to your knives, and easy enough to care for that you'll actually do it.</p>
+  <p>Most boards do one of those jobs well. The best ones do all three. And one — the one that still sits on my counter today — does them better than anything I'd ever seen.</p>
+
+  <!-- ===================== #5 GLASS ===================== -->
+  <section class="tkr-rank">
+    <h2><span class="tkr-num c-r"><i>#</i>5</span> Tempered Glass &amp; Glazed Ceramic Boards</h2>
+    <div class="tkr-meta"><span class="tkr-badge b-r">Dead Last — Avoid Completely</span><span class="tkr-price">Typical Price: $30–$50</span></div>
+    <div class="tkr-verdict">Verdict: Slippery, loud, and it destroys your knives. Not a cutting board — a display tray with a death wish.</div>
+    <h3>Why I Wanted to Love My Glass Board</h3>
+    <p>My glass board was a housewarming gift from someone I love. It's thin, it's pretty, and it went straight into the dishwasher without a fuss. For years, it was my "safe" board — the one I used for fruit and cheese when I didn't want to deal with the heavy wood block.</p>
+    <div class="tkr-myths">
+      <div class="tkr-myth"><div class="l">What I thought</div><div class="qt">"Glass is the cleanest cutting board you can buy."</div><div class="t">The painful truth</div><div class="a">Glass is easy to clean. But a cutting board has two jobs: keep food clean and let you cut safely. Glass does the first job well and the second one terribly.</div></div>
+      <div class="tkr-myth"><div class="l">What I thought</div><div class="qt">"A hard board is a strong board, so it will last forever."</div><div class="t">The painful truth</div><div class="a">The board lasts. Your knives don't. Glass is so hard that every single cut quietly files your knife edge down to nothing.</div></div>
+    </div>
+    <div class="tkr-car" data-car>
+      <i data-id="TKR-04" data-kind="img" data-label="TKR-04 · Glass slipping" data-cap="Wet food slides and the knife skids on glass"></i>
+      <i data-id="TKR-05" data-kind="img" data-label="TKR-05 · Glass dull knife" data-cap="Glass dull knife"></i>
+      <i data-id="R5-SVG-1" data-kind="svg" data-label="Existing SVG slide: 5.8 Mohs hardness" data-cap="5.8 Mohs hardness"></i>
+      <i data-id="R5-SVG-2" data-kind="svg" data-label="Existing SVG slide: Micro-chipped blade edge" data-cap="Micro-chipped blade edge"></i>
+    </div>
+    <p>Mark explained the physics with the kind of calm certainty that comes from eleven years of seeing the aftermath of bad kitchen decisions. On the Mohs hardness scale, tempered glass sits around <b>5.8</b>. A high-carbon stainless chef's knife sits around <b>5.5</b>. "The glass wins," he said. "And your blade folds over or chips. Every time."</p>
+    <p>Worse, glass has zero friction. When wet with tomato juice or poultry moisture, food slides unpredictably while the knife skids sideways. Mark called glass boards "the fastest way to end up in urgent care with a tomato in your lap."</p>
+    <p>The first time I actually tested this myself — 50 cuts on my glass board with my beloved chef's knife — I ran the paper test. The blade snagged. It tore. It felt like I'd been cutting on concrete. I looked at Mark, and he just nodded. "That's what you've been doing to your knives," he said. "Every time you cut an apple."</p>
+    <h3>What This Means in Your Kitchen</h3>
+    <p>Here's the reality nobody tells you: every single cut on a glass board is a tiny act of violence against your knife. A knife edge is thinner than a human hair — when it hits glass, it bends or chips a microscopic piece off, even if you can't see it. Do this a few times a week for a month, and your favorite knife starts crushing tomatoes instead of slicing them. A dull knife needs more force, and more force is exactly how knives slip and people end up in the emergency room.</p>
+    <p>And the slipperiness isn't just annoying — it's genuinely dangerous. When wet poultry or a juicy tomato slides across a glass board while your knife is moving, you're not cutting food anymore. You're playing a game of chance with your fingers. Mark has seen the stitches. He's not exaggerating.</p>
+    <p>Glass boards are also loud enough to make your ears ring, and they can crack or shatter if they get dropped or knocked against the sink. A cutting board that breaks into shards near your bare feet is not a kitchen tool — it's a hazard.</p>
+    <div class="tkr-gtk"><div class="l">Good to know</div><p>If you already own a glass board, don't throw it away. It makes a beautiful serving tray for cheese, bread, or snacks. Just don't cut on it.</p></div>
+    <div class="tkr-scores">
+      <div>Hygiene<b class="s-g">9.5 / 10</b></div><div>Knife Safety<b class="s-r">1.0 / 10</b></div><div>No Toxins<b class="s-g">9.5 / 10</b></div><div>Grip &amp; Control<b class="s-r">1.5 / 10</b></div>
+    </div>
+    <hr class="tkr-sep">
+  </section>
+
+  <!-- ===================== #4 BAMBOO ===================== -->
+  <section class="tkr-rank">
+    <h2><span class="tkr-num c-o"><i>#</i>4</span> Bamboo Cutting Boards</h2>
+    <div class="tkr-meta"><span class="tkr-badge b-a">The Friend Who Let Me Down</span><span class="tkr-price">Typical Price: $20–$63</span></div>
+    <div class="tkr-verdict">Verdict: Looks eco-friendly. Hides industrial glue in its seams. Dulls knives like sandpaper. Releases toxins into your food.</div>
+    <h3>Why My Bamboo Board Broke My Heart</h3>
+    <p>My friend Julia gave me a bamboo board for Christmas three years ago. It was light, it was pretty, and it felt like the responsible choice. Bamboo grows fast. It's eco-friendly. It looks like wood. I used it for months without a second thought — until Mark ran a fingernail along the seam lines and asked, "Do you know what's holding this together?"</p>
+    <div class="tkr-myths">
+      <div class="tkr-myth"><div class="l">What Julia thought</div><div class="qt">"Bamboo is a type of wood."</div><div class="t">The simple truth</div><div class="a">Bamboo is a grass. Its stalks are hollow. You can't cut a board from one solid piece — so manufacturers shred the stalks into strips and glue them together under extreme heat and pressure.</div></div>
+      <div class="tkr-myth"><div class="l">What we all thought</div><div class="qt">"Eco-friendly means it's safe to cut food on."</div><div class="t">The simple truth</div><div class="a">Being good for the planet and safe for your dinner are two different things. What matters is the glue. Some bamboo boards use urea-formaldehyde adhesives — and most labels don't tell you which glue was used.</div></div>
+      <div class="tkr-myth"><div class="l">What Julia still thinks</div><div class="qt">"Bamboo is harder than wood, so it's better."</div><div class="t">The simple truth</div><div class="a">Bamboo is harder than most woods — and that's the problem. Every cut wears your knife down faster. You end up sharpening constantly.</div></div>
+    </div>
+    <div class="tkr-car" data-car>
+      <i data-id="TKR-06" data-kind="img" data-label="TKR-06 · Bamboo split seam" data-cap="Glue seams split and hold moisture"></i>
+      <i data-id="TKR-07" data-kind="img" data-label="TKR-07 · Bamboo sharpening" data-cap="Bamboo sharpening"></i>
+      <i data-id="R4-SVG-1" data-kind="svg" data-label="Existing SVG slide: Laminated strips + resin" data-cap="Laminated strips + resin"></i>
+      <i data-id="R4-SVG-2" data-kind="svg" data-label="Existing SVG slide: Glue-line splitting" data-cap="Glue-line splitting"></i>
+    </div>
+    <p>We tested both the $20 discount bamboo board and the $63 flagship bamboo board. Both dulled my chef's knife noticeably faster than the wood block — bamboo's natural silica content turns out to be surprisingly abrasive. And once moisture worked into the glue seams, both boards developed hairline splits. In the hydrogen peroxide test, those splits foamed immediately. Like a wound that won't close.</p>
+    <p>I felt a little guilty throwing Julia's gift into the reject pile. But when I sent her the microscope photos, she said, "Oh my God. Throw it away."</p>
+    <h3>What This Means in Your Kitchen</h3>
+    <p>Those small cracks and glue seams aren't just a cosmetic problem. They're where the bacteria from the chicken you were cutting last week have decided to move in and stay. And mind you — these are not easy to clean at all. No amount of scrubbing with dish soap is going to reach the bottom of a hairline split that's been holding moisture and food particles for months. Every time you cut on that board, you're potentially dragging whatever's living in those seams right across your dinner.</p>
+    <p>And then there's the glue itself. Many bamboo boards are held together with urea-formaldehyde resins — industrial adhesives that can break down over time and release formaldehyde into your food, especially when the board gets wet or goes through the dishwasher. Formaldehyde is a known irritant and a suspected carcinogen. It's not something you want anywhere near raw chicken, let alone your kids' sandwiches.</p>
+    <p>Bamboo also needs the same care as wood — hand-washing, drying standing up, regular oiling — but it's actually harder on your knives than most woods because of its natural silica content. So you're doing more maintenance, dulling your blades faster, and potentially exposing your family to industrial glue. That's not a good trade.</p>
+    <div class="tkr-gtk"><div class="l">Good to know</div><p>If you keep a bamboo board, look for one labeled "formaldehyde-free," never leave it soaking, and rub it with food-safe mineral oil when it starts to look dry. But honestly — after seeing what we saw under the microscope, I'd think twice about using bamboo for raw meat at all.</p></div>
+    <div class="tkr-scores">
+      <div>Hygiene<b class="s-o">4.5 / 10</b></div><div>Knife Safety<b class="s-o">4.0 / 10</b></div><div>No Toxins<b class="s-r">2.5 / 10</b></div><div>Maintenance<b class="s-r">3.5 / 10</b></div>
+    </div>
+    <hr class="tkr-sep">
+  </section>
+
+  <!-- ===================== #3 PLASTIC ===================== -->
+  <section class="tkr-rank">
+    <h2><span class="tkr-num c-r"><i>#</i>3</span> Plastic &amp; Polypropylene Cutting Boards</h2>
+    <div class="tkr-meta"><span class="tkr-badge b-r">The One That Made Me Gasp</span><span class="tkr-price">Typical Price: $13–$40</span></div>
+    <div class="tkr-verdict">Verdict: Easy to care for. Very nasty. Sheds microplastics into your food that can cause digestive, hormonal, and multiple other diseases.</div>
+    <h3>The Board I'd Trusted for Years</h3>
+    <p>My white plastic board was the one I reached for every single day. It was cheap. It was light. It went in the dishwasher. I had two of them, color-coded for meat and vegetables, because that's what the restaurant supply store told me to do. I felt like a professional.</p>
+    <p>Then Mark and I put it under the microscope after 300 chops, and I physically recoiled from the screen.</p>
+    <div class="tkr-myths">
+      <div class="tkr-myth"><div class="l">What I thought</div><div class="qt">"Plastic is the most hygienic choice because it goes in the dishwasher."</div><div class="t">The hard truth</div><div class="a">A brand-new plastic board is easy to clean. But every cut leaves a groove. Over time those grooves get deeper and harder to clean — even in the dishwasher. A well-known 1994 food-safety study found no proof that plastic boards are cleaner than wood.</div></div>
+      <div class="tkr-myth"><div class="l">What I thought</div><div class="qt">"Plastic is tough, so nothing comes off it."</div><div class="t">The hard truth</div><div class="a">Plastic is soft enough that a knife shaves off tiny pieces with every cut. Tiny white curls. Ribbons of polymer. Right into the diced chicken.</div></div>
+    </div>
+    <div class="tkr-car" data-car>
+      <i data-id="TKR-08" data-kind="img" data-label="TKR-08 · Plastic shavings" data-cap="Every knife stroke shaves plastic curls (illustration)"></i>
+      <i data-id="TKR-09" data-kind="img" data-label="TKR-09 · Plastic worn stack" data-cap="Plastic worn stack"></i>
+      <i data-id="R3-SVG-1" data-kind="svg" data-label="Existing SVG slide: 14M–71M particles per year" data-cap="14M–71M particles per year"></i>
+      <i data-id="R3-SVG-2" data-kind="svg" data-label="Existing SVG slide: Peroxide foaming in gouges" data-cap="Peroxide foaming in gouges"></i>
+    </div>
+    <p>A widely cited 2023 study in <i>Environmental Science &amp; Technology</i> measured exactly how much polymer material breaks loose during routine food prep on polyethylene and polypropylene boards. The estimate: a single home cook can generate <b>14 million to 71 million microplastic particles per year</b> — directly from their cutting board.</p>
+    <p>When we examined my $14 backup poly board and a $40 commercial HDPE board under the scope after 300 chops, the surface looked like a plowed field. Tiny white plastic ribbons curled up from the edges of every cut, waiting to stick to diced chicken or bell peppers. Mark didn't say anything for a long moment. Then he said, "Imagine what's already in your body."</p>
+    <h3>What This Means in Your Kitchen</h3>
+    <p>Here's the part that kept me up at night: those microplastic particles don't just pass through you. They're small enough to cross cell membranes, and researchers are finding them in human blood, lung tissue, and even placentas. The potential health consequences are genuinely alarming — digestive issues, hormonal disruption, inflammatory responses, and reproductive problems. Some studies have linked microplastic exposure to increased risk of certain cancers. The science is still developing, but the direction it's pointing is not good.</p>
+    <p>And the daily wear problem is just as serious. Once a plastic board is covered in deep cuts, it's no longer a cutting board — it's a bacterial breeding ground that happens to look clean. Those grooves hold onto raw chicken juice, fish oils, and whatever else you've been cutting, and no dishwasher cycle can reach the bottom of them. You're essentially prepping your family's dinner on a surface that's been marinating in last week's bacteria.</p>
+    <p>My honest advice to you: stay away from plastic — not only for cutting boards, but in general cookware. Plastic spatulas, plastic storage containers, non-stick pans with plastic coatings — all of it sheds particles into your food over time. Your cutting board is just the most obvious and most frequent offender.</p>
+    <div class="tkr-gtk"><div class="l">Good to know</div><p>Run your fingernail across your plastic board. If it catches in deep grooves, the board is worn out and should be replaced. But honestly — why replace it with another plastic board that's going to do the same thing all over again?</p></div>
+    <div class="tkr-scores">
+      <div>Hygiene<b class="s-r">3.0 / 10</b></div><div>Knife Safety<b class="s-g">8.0 / 10</b></div><div>No Toxins<b class="s-r">1.0 / 10</b></div><div>Convenience<b class="s-g">8.5 / 10</b></div>
+    </div>
+    <hr class="tkr-sep">
+  </section>
+
+  <!-- ===================== #2 WOOD ===================== -->
+  <section class="tkr-rank">
+    <h2><span class="tkr-num c-o"><i>#</i>2</span> Hardwood &amp; End-Grain Cutting Boards</h2>
+    <div class="tkr-meta"><span class="tkr-badge b-a">The One I Wanted to Keep Loving</span><span class="tkr-price">Typical Price: $90–$185</span></div>
+    <div class="tkr-verdict">Verdict: Beautiful, gentle on knives, and beloved by chefs. But high maintenance — and under the microscope, wood shows a lot of contamination hiding in its cuts and cracks.</div>
+    <h3>My Grandmother's Maple Block</h3>
+    <p>I inherited my grandmother's maple block when she passed. It weighs over ten pounds. It has a dark, seasoned patina from decades of Sunday roasts and holiday dinners. For years, I used it for everything — bread, herbs, onions, chicken — because it felt like a connection to her kitchen.</p>
+    <p>Mark was gentler with the wood board than he was with the others. He knew what it meant to me. But he was also honest.</p>
+    <div class="tkr-myths">
+      <div class="tkr-myth"><div class="l">What I thought</div><div class="qt">"Wood is dirty because germs hide in it."</div><div class="t">The comforting truth</div><div class="a">This is one of the biggest kitchen myths. Research led by food scientist Dean Cliver found that bacteria were pulled down into clean wood, where they couldn't be found again and died off as the wood dried.</div></div>
+      <div class="tkr-myth"><div class="l">What I learned</div><div class="qt">"Wood is natural, so it doesn't need special care."</div><div class="t">The exhausting truth</div><div class="a">Wood takes the most work of any board. It can't go in the dishwasher. It shouldn't soak in the sink. It needs oiling every few weeks so it doesn't dry out and crack. And it absorbs the smell of garlic and fish like a sponge.</div></div>
+    </div>
+    <div class="tkr-car" data-car>
+      <i data-id="TKR-10" data-kind="img" data-label="TKR-10 · Wood oiling" data-cap="Monthly oiling and hand-washing, every time"></i>
+      <i data-id="TKR-11" data-kind="img" data-label="TKR-11 · Wood crack odor" data-cap="Wood crack odor"></i>
+      <i data-id="R2-SVG-1" data-kind="svg" data-label="Existing SVG slide: Heavy, hand-wash only" data-cap="Heavy, hand-wash only"></i>
+      <i data-id="R2-SVG-2" data-kind="svg" data-label="Existing SVG slide: Warps and cracks if soaked" data-cap="Warps and cracks if soaked"></i>
+    </div>
+    <p>Classic University of Wisconsin research famously showed that clean, properly seasoned hardwood actually pulls moisture inward through capillary action, where bacteria eventually die off as the wood dries. That's why quality maple ($90) and walnut ($185) boards earn the #2 spot for slicing bread, herbs, and produce.</p>
+    <p>But the real-world kitchen life is hard. You can never put hardwood in the dishwasher. You can't leave it soaking in the sink. It weighs up to 12 pounds. It absorbs raw garlic and fish odors into its grain. And it needs monthly coats of food-grade mineral oil and beeswax so it doesn't dry out and split.</p>
+    <p>After our testing, I realized with a pang that I hadn't used my grandmother's block in months. Not because I didn't love it. Because the maintenance had quietly become too much for a Tuesday night.</p>
+    <h3>What This Means in Your Kitchen</h3>
+    <p>Wood is often called the best cutting board material — and for bread, herbs, and dry produce, it genuinely is. It's soft on knives, beautiful to look at, and it has a warmth that no synthetic material can match. But here's what the microscope revealed that the marketing doesn't tell you: every little cut and crack that develops in a wood board becomes a home for bacteria. And wood is a porous material — those cuts go deep, and they don't close up.</p>
+    <p>When we examined the wood board after 300 chops, we found the same kind of fuzzy, darkened grooves that we saw in the plastic — just less obvious to the naked eye because the wood grain camouflages them. The hydrogen peroxide test foamed along the cut lines. Not as dramatically as the plastic, but enough to know that residue was living down there. And unlike plastic, you can't just replace a $90 wood board every year. You're stuck with those cuts, and the bacteria that call them home.</p>
+    <p>Add to that the fact that wood requires constant maintenance — hand-washing, drying standing up, oiling every few weeks, keeping it away from strong odors — and it's easy to understand why so many beautiful wood boards end up sitting in a cabinet instead of being used. If you're not going to keep up with the care routine, the board becomes a liability rather than an asset.</p>
+    <div class="tkr-gtk"><div class="l">Good to know</div><p>If you choose wood, pick a board made from one solid piece or one that uses food-safe glue, and oil it whenever the surface looks pale and dry. And keep a separate board for raw meat — the cuts from chicken prep are the ones you really don't want to be cutting your salad on.</p></div>
+    <div class="tkr-scores">
+      <div>Hygiene<b class="s-o">6.0 / 10</b></div><div>Knife Safety<b class="s-g">9.5 / 10</b></div><div>No Toxins<b class="s-g">8.5 / 10</b></div><div>Maintenance<b class="s-r">3.0 / 10</b></div>
+    </div>
+    <hr class="tkr-sep">
+  </section>
+
+  <div class="tkr-left">
+    <h2>So if Glass Ruins Blades, Bamboo Glues Splinters, Plastic Sheds Microplastics, and Wood Demands Constant Babysitting... What Was Left?</h2>
+    <p>Mark and I had spent six weeks testing fourteen boards across every material that existed. We were tired. We were discouraged. Every board we'd trusted for years had failed in some way that made me want to throw it out the window.</p>
+    <p>Then I put a pure Grade-1 titanium board on the lab bench. Mark watched me run the hydrogen peroxide test. He watched me do the paper-slice test. He watched me dice a head of garlic, wash it under the tap, and smell it. For a long moment, neither of us said anything. Then he said, "Well. That's the one."</p>
+  </div>
+
+  <!-- ===================== #1 TITANIUM ===================== -->
+  <section class="tkr-rank tkr-one">
+    <h2><span class="tkr-num c-g"><i>#</i>1</span> Pure Grade-1 Titanium Cutting Boards</h2>
+    <div class="tkr-meta"><span class="tkr-badge b-g">★ #1 Overall Material • Editor's Choice</span><span class="tkr-price g">Reader Price: $65 (Reg. $104)</span></div>
+    <div class="tkr-verdict">Verdict: Zero pores. Zero microplastics. Zero blade damage. Zero maintenance. The only board that made both of us stop looking.</div>
+    <h3>The Board I Didn't Expect to Love</h3>
+    <p>When I first added titanium to our testing lineup, I assumed it would behave like stainless steel — loud, slippery, and brutal on knife edges. I assumed it would scratch my countertop, dull my grandmother's knife, and sit in the drawer unused.</p>
+    <p>I was wrong. Completely, happily wrong.</p>
+    <div class="tkr-myths">
+      <div class="tkr-myth"><div class="l">What I thought</div><div class="qt">"Titanium is just another name for stainless steel."</div><div class="t">What I learned</div><div class="a">Titanium is a different metal. It's lighter than steel, it doesn't rust, and it's used in medical implants because it doesn't react with the body. But many cheap "titanium" boards are actually stainless steel — which is why checking what you buy matters so much.</div></div>
+      <div class="tkr-myth"><div class="l">What Mark asked</div><div class="qt">"Something this simple can't beat the board I already have."</div><div class="t">What we found</div><div class="a">Simplicity is the point. There's nothing in it to soak up juices, smells, or stains. Nothing to peel or crack. It goes straight in the dishwasher. And it treats your knives like a soft cushion instead of a concrete floor.</div></div>
+    </div>
+    <div class="tkr-car" data-car>
+      <i data-id="TKR-12" data-kind="img" data-label="TKR-12 · Titanium rinse" data-cap="One rinse after raw chicken and it's clean"></i>
+      <i data-id="TKR-13" data-kind="img" data-label="TKR-13 · Titanium dishwasher" data-cap="Titanium dishwasher"></i>
+      <i data-id="R1-SVG-1" data-kind="svg" data-label="Existing SVG slide: Pure Grade-1 titanium" data-cap="Pure Grade-1 titanium"></i>
+      <i data-id="R1-SVG-2" data-kind="svg" data-label="Existing SVG slide: 120 Vickers • 0% porosity" data-cap="120 Vickers • 0% porosity"></i>
+    </div>
+    <p><b>1. It didn't hold onto anything.</b> Unlike wood, bamboo, or scored plastic, pure Grade-1 titanium has zero microscopic pores. Raw chicken juices, fish oils, garlic, and staining pigments like turmeric sit strictly on top of the sealed metal rather than soaking in. In our post-chicken hydrogen peroxide test, it produced zero foaming. Not a single bubble.</p>
+    <p><b>2. There was nothing in it to shed.</b> Titanium is a naturally inert element trusted in surgical implants and aerospace engineering. There are no polymer chains to shave off into your dinner, no urea-formaldehyde resins, and no synthetic non-coating that peels over time.</p>
+    <p><b>3. My knife stayed sharp.</b> This was the moment I stopped doubting. Pure Grade-1 Titanium measures roughly 120 Vickers in hardness. My German chef's knife sits at 550–650. That means the metal has just enough microscopic "give" to cushion the blade edge without rolling or chipping it. After 300 chops, I ran the paper test again. The knife sliced through like it had just come off the honing rod.</p>
+    <p><b>4. It never asked anything of me.</b> No oiling. No beeswax. No hand-washing. No drying it standing up. It never warped in the dishwasher. It never cracked. It never held onto the smell of last night's salmon.</p>
+    <h3>What This Means in Your Kitchen</h3>
+    <p>For most people, the biggest change is how little work it takes. You can cut raw chicken, then rinse the board or put it in the dishwasher, and use it again for vegetables. There is no oiling, no drying it standing up, and no worrying about a cracked glue line. And most importantly — there's no place for bacteria to hide. When you rinse this board, it's actually clean. Not "looks clean." Not "smells clean." Actually, microscopically, provably clean.</p>
+    <p>The health implications are just as significant. No microplastics means no hormonal disruption, no digestive issues, no inflammatory responses from plastic particles in your food. No formaldehyde glue means no chemical exposure. And no deep grooves means no bacteria breeding grounds. For the first time in my adult life, I'm not worried about what's living on my cutting board.</p>
+    <div class="tkr-gtk"><div class="l">Good to know</div><p>Put a damp paper towel or a silicone mat under any metal board so it stays put while you cut. And like any board, wash it well between raw meat and food you will eat raw.</p></div>
+    <div class="tkr-quote">
+      <q>[Real expert quote goes here. Use only a statement from a named, verifiable person who agreed to be quoted.]</q>
+      <cite>— [Name], [Role &amp; organization]</cite>
+    </div>
+    <div class="tkr-scores">
+      <div>Hygiene<b class="s-g">10 / 10</b></div><div>Knife Safety<b class="s-g">9.2 / 10</b></div><div>No Toxins<b class="s-g">10 / 10</b></div><div>Maintenance<b class="s-g">10 / 10</b></div>
+    </div>
+    <div class="tkr-pc">
+      <div>
+        <h6 class="c-g">Why Mark and I Both Keep Titanium in Our Kitchens</h6>
+        <ul>
+          <li>+ Zero foaming on our post-chicken hydrogen peroxide test</li>
+          <li>+ Zero microplastics, zero adhesives, zero BPA or PFAS</li>
+          <li>+ 120 Vickers hardness cushions blades without chipping or rolling edges</li>
+          <li>+ Rinses clean in 5 seconds or goes straight in the dishwasher</li>
+          <li>+ Never warps, cracks, stains from turmeric/beets, or holds garlic odor</li>
+        </ul>
+      </div>
+      <div>
+        <h6 class="c-r">The Honest Drawbacks</h6>
+        <ul>
+          <li>– Develops normal cosmetic surface patina/scratches over time (does not harbor residue)</li>
+          <li>– Genuine Grade-1 boards frequently sell out of initial production runs</li>
+        </ul>
+      </div>
+    </div>
+    <div style="border-top:3px solid var(--g)"></div>
+  </section>
+
+  <!-- ===================== COUNTERFEIT WARNING ===================== -->
+  <section class="tkr-warn" id="tkr-counterfeit">
+    <div class="tkr-warn-l">⚠ The Thing Mark Warned Me About: Cheap "Fake Titanium" Boards Are Everywhere Now</div>
+    <h3>Once word got out about why pure titanium outperforms every other material, the knockoff sellers flooded the market</h3>
+    <p>Mark pulled me aside after our testing was done and said, "You need to warn people about this." He'd seen it in commercial kitchens for years: whenever a premium material gets popular, overseas sellers flood big-box marketplaces with bargain imitations priced between <b>$17 and $33</b>. We bought three during our investigation. Every single one failed our verification tests.</p>
+    <figure class="tkr-fig plain" style="margin-bottom:6px"><div class="tkr-media" data-img="TKR-14" style="border-radius:10px">TKR-14 · Cheap knockoffs (generic, unbranded)</div></figure>
+    <div class="tkr-ko">
+      <div><span class="tkr-badge">Steel Impostor • $20</span><h4>"Pure Ti" Marketplace Listing</h4><p>Advertised as solid titanium, but alloy testing showed ordinary stamped stainless steel that rolled my chef knife edge in under 40 cuts.</p></div>
+      <div><span class="tkr-badge">Hollow Core • $24</span><h4>"Ultra-Thick Metal" Board</h4><p>Listed at $24 as heavy-duty titanium, but it was a thin metal skin glued over a plastic core that warped and buckled in hot dishwater.</p></div>
+      <div><span class="tkr-badge">No Grip Texture • $27</span><h4>"Chef Grade Alloy" Sheet</h4><p>Sold for $27 with a slick, untreated sheet finish and sharp edges. Wet poultry slid unpredictably and loud metal clatter echoed through the kitchen.</p></div>
+    </div>
+    <div class="tkr-verify">
+      <h4>How Mark and I Verify Real Grade-1 Titanium:</h4>
+      <p><b>✓ Verify 99.9% Pure Grade-1 Titanium:</b> Look for documented Grade-1 purity rather than vague "titanium-coated" or mystery alloy labels.</p>
+      <p><b>✓ Look for Purposeful Grip Engineering:</b> Smooth, untreated sheet metal lets wet tomatoes and raw chicken slide dangerously.</p>
+      <p><b>✓ Check Solid Single-Piece Construction:</b> Authentic Grade-1 Titanium is substantially lighter than steel yet rigid and solid—never foil laminated over plastic.</p>
+      <p><b>✓ Be Skeptical of Under-$45 Listings:</b> Real Grade-1 Titanium costs far more to source and machine than steel. Bargain listings under <b>$45</b> cut corners somewhere.</p>
+    </div>
+  </section>
+
+  <h2 class="sec">The Board That Ended Up on My Counter</h2>
+  <figure class="tkr-fig plain"><div class="tkr-media" data-img="TKR-15" style="border-radius:10px">TKR-15 · Titanium on counter</div></figure>
+  <p>After six weeks of testing, Mark and I sat at my kitchen table with a pile of reject boards stacked by the back door. I'd thrown out four of my own. The glass went to the serving shelf. The bamboo went to recycling. The plastic — both of them — went to the trash. My grandmother's maple block stayed, but I moved it to the pantry and promised to use it for bread and holidays.</p>
+  <p>The board that stayed on my counter was the one I hadn't expected to love: a <b>TopperBoard</b>.</p>
+  <p>It's not just any titanium board. What made TopperBoard different was the surface. Instead of a slick, noisy sheet of metal, it has a proprietary <b>DimaProtect™</b> micro-textured grip weave — a precision cross-hatched pattern that keeps wet chicken, tomatoes, and fresh herbs steady under my blade while softening the knife contact to a quiet, controlled tap. Every edge is smoothly chamfered. It weighs a fraction of my old butcher block. And it goes straight into the dishwasher without ever warping, splitting, or holding onto odors.</p>
+  <p>Mark bought one for his own kitchen two weeks later. He told me it was the first time in eleven years of inspecting commercial kitchens that he'd found a cutting board he genuinely wanted to use at home.</p>
+
+  <h2 class="sec">What Mark and I Learned — and What It Cost Us to Find Out</h2>
+  <p>Before this test, I didn't think twice about tossing worn-out boards and buying replacements. When I added up my receipts from the past twelve months, I had spent <b>$57</b> on two mid-range bamboo boards plus a backup poly board — every single one of which ended up scarred, stained, or warped by the end of the year.</p>
+  <p>Spending <b>$20–$55</b> a year replacing cheap boards is honestly the smallest loss in this equation. A few dollars is easy to replace.</p>
+  <p><b>What you cannot easily replace is what goes into your body and your family's bodies meal after meal.</b> Every time a knife gouges plastic or splits a resin-bonded board, microscopic particles, trapped moisture, and lingering food residue end up right alongside the dinner you're serving the people you love most. Mark has seen the consequences of that in commercial kitchens. I didn't want to see it in mine.</p>
+  <p>Switching to a true Grade-1 Titanium board like <b>TopperBoard</b> for <b>$65</b> isn't just about saving money long-term. It's about removing a daily source of microplastics, glue residue, and trapped kitchen grime from every meal your family eats.</p>
+
+  <!-- ===================== OFFER ===================== -->
+  <div class="tkr-offer" id="tkr-discount">
+    <span class="tkr-badge b-g">Verified Reader Discount • Limited Batch Allocation</span>
+    <div class="tkr-media" data-img="TKR-16">TKR-16 · Reader bundle</div>
+    <h2>Get TopperBoard with DimaProtect™<br>+ 3 Free Kitchen Bonuses</h2>
+    <p class="lead">Through our editorial partnership with TopperBoard, readers of <i>The Kitchen Report</i> receive $39 off retail plus the complete Knife-Care &amp; Prep Bundle free while current inventory lasts.</p>
+    <div class="tkr-items">
+      <div class="tkr-item"><span>TopperBoard Pure Grade-1 Titanium (DimaProtect™ Surface)</span><s>$104.00</s></div>
+      <div class="tkr-item"><span>Bonus #1: Pro Ceramic Honing Rod <em class="tkr-free">FREE</em></span><s>$29.00</s></div>
+      <div class="tkr-item"><span>Bonus #2: Silicone Counter-Lock Grip Mat <em class="tkr-free">FREE</em></span><s>$24.00</s></div>
+      <div class="tkr-item"><span>Bonus #3: Digital Clean-Prep Chef's Guide &amp; Recipes <em class="tkr-free">FREE</em></span><s>$34.00</s></div>
+    </div>
+    <div class="tkr-total"><span>Total Package Value: <s>$191.00</s></span><strong>Reader Price Today: $65.00</strong></div>
+    <a class="tkr-btn tkr-cta" href="#next-step">Claim Your TopperBoard Reader Discount ($65) →</a>
+    <small>Fast Tracked Shipping • 90-Day Home Trial Guarantee • Multi-Board Family Bundles Available</small>
+  </div>
+
+  <div class="tkr-guar">
+    <div class="tkr-seal"><b>90</b><span>Day Trial</span></div>
+    <div>
+      <h4>Backed by TopperBoard's 90-Day No-Questions-Asked Kitchen Guarantee</h4>
+      <p>Use TopperBoard every day for raw chicken, steaks, garlic, onions, and produce for a full 90 days. Run it through your dishwasher. Test your sharpest chef knives on it. If you aren't thrilled with how clean, effortless, and solid it feels, contact <b>support@topperboard.com</b> for a full 100% refund of your purchase price.</p>
+    </div>
+  </div>
+
+  <!-- ===================== FAQ ===================== -->
+  <h2 class="sec" id="tkr-faq" style="margin-top:34px">The Questions Mark and I Kept Getting Asked</h2>
+  <div class="tkr-faq">
+    <div class="tkr-faq-i open">
+      <button class="tkr-faq-q" type="button">Will a titanium cutting board dull my expensive Japanese or German chef knives?<i>×</i></button>
+      <div class="tkr-faq-a"><p>No — and that's the biggest misconception people have before trying Grade-1 titanium. My German chef's knife measures roughly 550–650 on the Vickers hardness scale. Pure Grade-1 titanium measures around 120. Because titanium is significantly softer than your blade steel, it yields slightly under the edge rather than rolling or chipping it like glass, ceramic, or stainless steel. After 300 chops in our testing, my knife sliced through paper like it had just been honed.</p></div>
+    </div>
+    <div class="tkr-faq-i">
+      <button class="tkr-faq-q" type="button">Does cutting on TopperBoard make a loud metallic screeching sound?<i>+</i></button>
+      <div class="tkr-faq-a"><p>No. Instead of a slick, noisy sheet of metal, TopperBoard has a proprietary DimaProtect™ micro-textured grip weave that softens the knife contact to a quiet, controlled tap.</p></div>
+    </div>
+    <div class="tkr-faq-i">
+      <button class="tkr-faq-q" type="button">Why do faint scratch lines appear on titanium after I chop on it?<i>+</i></button>
+      <div class="tkr-faq-a"><p>That's normal. Like any metal board, titanium develops a cosmetic surface patina and faint scratch lines over time. They're cosmetic only and do not harbor residue — in our post-chicken hydrogen peroxide test, the board produced zero foaming.</p></div>
+    </div>
+    <div class="tkr-faq-i">
+      <button class="tkr-faq-q" type="button">Can I put TopperBoard in the dishwasher?<i>+</i></button>
+      <div class="tkr-faq-a"><p>Yes. It goes straight into the dishwasher without ever warping, splitting, or holding onto odors. No oiling, no hand-washing, and no drying it standing up.</p></div>
+    </div>
+    <div class="tkr-faq-i">
+      <button class="tkr-faq-q" type="button">How does the $65 reader discount work and how long does shipping take?<i>+</i></button>
+      <div class="tkr-faq-a"><p>Through our editorial partnership with TopperBoard, readers of <i>The Kitchen Report</i> get TopperBoard for $65 (Reg. $104) plus the complete Knife-Care &amp; Prep Bundle free while current inventory lasts. Orders ship with Fast Tracked Shipping [add delivery time here] and are covered by the 90-Day Home Trial Guarantee.</p></div>
+    </div>
+  </div>
+
+  <div class="tkr-auth">
+    <div class="tkr-av">CB</div>
+    <div>
+      <h4>About Claire Bennett — Senior Kitchen &amp; Home Safety Editor</h4>
+      <p>Claire spent eight years leading residential cookware and food-prep durability testing before joining <i>The Kitchen Report</i>. She evaluates kitchen tools using objective material science, microscopy, and everyday home cooking benchmarks — with zero tolerance for marketing hype. She still uses her grandmother's maple block for holiday bread, and a TopperBoard for everything else.</p>
+    </div>
+  </div>
+
+  <!-- ===================== REVIEWS ===================== -->
+  <div class="tkr-rev-h"><h2>Reader Discussion &amp; Verified Reviews ([N])</h2><span>[x.x] / 5.0 Average Rating</span></div>
+  <div class="tkr-rev-note">Paste real customer reviews only. Keep the "Verified Buyer" badge for confirmed purchases.</div>
+  <div class="tkr-revs">
+    <div class="tkr-rev"><div class="tkr-rev-top"><div class="tkr-rev-who"><div class="tkr-rev-av">AB</div><span class="tkr-rev-n">[Customer name]</span><span class="tkr-vb">Verified Buyer</span></div><span class="tkr-stars">★★★★★</span></div><p>[Paste a real customer review here.]</p></div>
+    <div class="tkr-rev"><div class="tkr-rev-top"><div class="tkr-rev-who"><div class="tkr-rev-av">CD</div><span class="tkr-rev-n">[Customer name]</span><span class="tkr-vb">Verified Buyer</span></div><span class="tkr-stars">★★★★★</span></div><p>[Paste a real customer review here.]</p></div>
+    <div class="tkr-rev"><div class="tkr-rev-top"><div class="tkr-rev-who"><div class="tkr-rev-av">EF</div><span class="tkr-rev-n">[Customer name]</span><span class="tkr-vb">Verified Buyer</span></div><span class="tkr-stars">★★★★★</span></div><p>[Paste a real customer review here.]</p></div>
+  </div>
+</main>
+
+<footer class="tkr-foot">
+  <div class="tkr-foot-in">
+    <div class="tkr-logo">The Kitchen Report</div>
+    <p><b>Editorial &amp; Advertising Disclosure:</b> This consumer report is published by <i>The Kitchen Report</i>. While our testing benchmarks, microscopy comparisons, and material evaluations reflect independent editorial review, this page contains sponsored partner links for TopperBoard (topperboard.com) from which we may receive compensation at no additional cost to readers. Always follow safe food-handling practices in your kitchen. For product support or 90-day guarantee inquiries, contact <b>support@topperboard.com</b>.</p>
+    <nav>
+      <a href="#tkr-ranking">5-Material Ranking</a>
+      <a href="#tkr-counterfeit">Fake Titanium Warning</a>
+      <a href="#tkr-discount">Reader Discount ($65)</a>
+      <a href="#tkr-faq">FAQ</a>
+      <a href="mailto:support@topperboard.com">Contact TopperBoard Support</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="tkr-sticky" id="tkrSticky">
+  <div class="tkr-sticky-in">
+    <div><h6>TopperBoard DimaProtect™ Titanium</h6><span>Reader Deal: $65 (Reg. $104) + $87 Free Bonus Kit</span></div>
+    <a class="tkr-btn tkr-cta" href="#next-step">Check Availability →</a>
+  </div>
+</div>
+</div>
+
+<script>
+/* ============================ SETTINGS ============================ */
+var TKR_CONFIG = {
+  /* Next step URL (checkout/upsell). Example: "https://yourdomain.com/checkout"
+     Leave "" to use Funnelish's "#next-step" link instead. */
+  nextStepUrl: "",
+
+  /* Image URLs — paste a link between the quotes. Empty = grey placeholder. */
+  images: {
+    "TKR-01": "", "SCOPE-BAD": "", "SCOPE-GOOD": "",
+    "LOGO-1": "", "LOGO-2": "", "LOGO-3": "", "LOGO-4": "",
+    "TKR-02": "", "TKR-03": "",
+    "TKR-04": "", "TKR-05": "", "R5-SVG-1": "", "R5-SVG-2": "",
+    "TKR-06": "", "TKR-07": "", "R4-SVG-1": "", "R4-SVG-2": "",
+    "TKR-08": "", "TKR-09": "", "R3-SVG-1": "", "R3-SVG-2": "",
+    "TKR-10": "", "TKR-11": "", "R2-SVG-1": "", "R2-SVG-2": "",
+    "TKR-12": "", "TKR-13": "", "R1-SVG-1": "", "R1-SVG-2": "",
+    "TKR-14": "", "TKR-15": "", "TKR-16": ""
+  }
+};
+/* ================================================================== */
+(function(){
+  var root=document.getElementById('tkr'); if(!root) return;
+  var IM=TKR_CONFIG.images||{};
+  function img(id,alt){ var u=IM[id]; if(!u) return null; var i=document.createElement('img'); i.src=u; i.alt=alt||''; i.loading='lazy'; return i; }
+
+  /* static image slots */
+  root.querySelectorAll('[data-img]').forEach(function(el){
+    var i=img(el.getAttribute('data-img'),el.textContent.trim());
+    if(i){ if(el.closest('.tkr-pubs-row')){el.textContent='';el.style.background='transparent';} el.appendChild(i); }
+  });
+
+  /* carousels: main slide + 3 thumbnails (the other slides) */
+  root.querySelectorAll('[data-car]').forEach(function(car){
+    var slides=[].map.call(car.querySelectorAll('i'),function(s){return{id:s.dataset.id,kind:s.dataset.kind,label:s.dataset.label,cap:s.dataset.cap};});
+    var n=slides.length, cur=0;
+    car.innerHTML='<div class="tkr-car-main"><div class="tkr-media"></div><div class="tkr-car-bar"><span class="cap"></span><div class="tkr-dots"></div></div></div><div class="tkr-thumbs"></div>';
+    var media=car.querySelector('.tkr-media'),cap=car.querySelector('.cap'),dots=car.querySelector('.tkr-dots'),th=car.querySelector('.tkr-thumbs');
+    function fill(el,s){ el.innerHTML=''; el.classList.toggle('svg',s.kind==='svg'); var i=img(s.id,s.label); if(i) el.appendChild(i); else el.appendChild(document.createTextNode(s.label)); }
+    function go(k){
+      cur=(k+n)%n; var s=slides[cur];
+      fill(media,s); cap.textContent='Slide '+(cur+1)+' of '+n+': '+s.cap;
+      dots.innerHTML=''; slides.forEach(function(_,j){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(j+1));if(j===cur)b.className='on';b.onclick=function(){go(j)};dots.appendChild(b);});
+      th.innerHTML=''; for(var j=1;j<n;j++){(function(idx){var b=document.createElement('button');b.type='button';b.className='tkr-thumb';fill(b,slides[idx]);b.onclick=function(){go(idx)};th.appendChild(b);})((cur+j)%n);}
+    }
+    var x0=null; media.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+    media.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(cur+(d<0?1:-1));x0=null;});
+    go(0);
+  });
+
+  /* FAQ accordion */
+  root.querySelectorAll('.tkr-faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var it=q.parentNode, open=!it.classList.contains('open');
+      root.querySelectorAll('.tkr-faq-i').forEach(function(o){o.classList.remove('open');o.querySelector('i').textContent='+';});
+      if(open){it.classList.add('open');q.querySelector('i').textContent='×';}
+    });
+  });
+
+  /* CTA → next step (keeps URL tracking params like utm/fbclid) */
+  if(TKR_CONFIG.nextStepUrl){
+    var u=TKR_CONFIG.nextStepUrl, qs=location.search;
+    if(qs) u+= (u.indexOf('?')>-1?'&':'?')+qs.slice(1);
+    root.querySelectorAll('.tkr-cta').forEach(function(a){a.href=u;});
+  }
+
+  /* smooth scroll for in-page links */
+  root.querySelectorAll('a[href^="#tkr"]').forEach(function(a){
+    a.addEventListener('click',function(e){var t=document.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});
+  });
+
+  /* reading progress + sticky bar */
+  var bar=document.getElementById('tkrProgress'), st=document.getElementById('tkrSticky');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight, y=window.pageYOffset||h.scrollTop;
+    bar.style.width=(max>0?Math.min(100,y/max*100):0)+'%';
+    st.classList.toggle('show', y>700);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+</body></html>
